@@ -13,6 +13,8 @@
     /see more on (reddit|instagram|facebook|pinterest)/i,
     /(never miss|don.t miss) what.s happening/i, // X / Twitter
     /sign up to (continue|keep reading|read|see|view)/i,
+    /(don.t|do not) have an account\?/i,
+    /by continuing with an account/i, // TikTok
   ];
   // Weaker words: a nag needs at least two different ones.
   const WEAK = [
@@ -97,13 +99,18 @@
     return out.replace(/\s+/g, " ").trim();
   }
 
-  // Site headers and nav bars carry "Log in" / "Sign up" buttons: never hide them.
+  function isDialog(el) {
+    return (el.tagName === "DIALOG" && el.open) || el.getAttribute("aria-modal") === "true" ||
+      /^(alert)?dialog$/.test(el.getAttribute("role") || "");
+  }
+
+  // Site headers, menus and footers carry "Log in" / "Sign up" buttons: never
+  // hide them, or anything wrapping them (Pinterest's fixed top bar wraps a <header>).
+  const CHROME = "header,nav,footer,[role=banner],[role=navigation],[role=contentinfo]";
   function isChrome(el) {
-    const role = el.getAttribute("role");
-    return (
-      el.tagName === "HEADER" || el.tagName === "NAV" || el.tagName === "FOOTER" ||
-      role === "banner" || role === "navigation" || !!el.querySelector("nav,[role=navigation]")
-    );
+    if (el.matches(CHROME) || el.closest(CHROME)) return true;
+    if (isDialog(el)) return false; // a popup may have a <header> of its own
+    return !!el.querySelector(CHROME);
   }
 
   function looksLikeNag(el) {
@@ -111,12 +118,11 @@
     const text = textOf(el);
     if (!text || text.length > MAX_TEXT) return false;
     if (STRONG.some((r) => r.test(text))) return true;
-    // Weak words only count for real dialogs or big floating panels.
+    // Weak words only count for real dialogs or big floating panels. A wide
+    // but short bar across the top or bottom is not a panel.
     const r = el.getBoundingClientRect();
-    const big = (r.width * r.height) / (innerWidth * innerHeight) > 0.12;
-    const dialog = (el.tagName === "DIALOG" && el.open) || el.getAttribute("aria-modal") === "true" ||
-      /^(alert)?dialog$/.test(el.getAttribute("role") || "");
-    return (dialog || big) && WEAK.filter((w) => w.test(text)).length >= 2;
+    const big = (r.width * r.height) / (innerWidth * innerHeight) > 0.12 && r.height > innerHeight * 0.25;
+    return (isDialog(el) || big) && WEAK.filter((w) => w.test(text)).length >= 2;
   }
 
   function isVisible(el) {

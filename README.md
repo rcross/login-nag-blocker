@@ -1,13 +1,13 @@
 # Login Nag Blocker
 
-A small browser extension for Brave and Chrome. It hides the "log in / sign up to continue" popups that sites push on you when you're reading while logged out.
+A small browser extension for Brave and Chrome. It hides the "log in / sign up" popups that sites push on you when you're reading while logged out.
 
-Reddit is the main target, along with Quora, Medium, Pinterest, Instagram, X and similar sites. It doesn't depend on any one site's layout; it recognises popups by their wording.
+It runs on **Reddit, Medium, Pinterest, X and TikTok** out of the box. You can turn it on for any other site with one click from its toolbar icon. The detection doesn't depend on any one site's layout; it recognises popups by their wording.
 
 ## What it does
 
 - Hides login and sign-up popups, such as Reddit's "Join the most real place on the internet" dialog with "Get Started" and "I already have an account".
-- Hides sign-up cards in sidebars, such as Reddit's left-hand "Continue with Google" panel, without hiding the menu around them.
+- Hides sign-up cards in sidebars, such as Reddit's left-hand "Continue with Google" panel or X's "Log in or sign up for X" box, without hiding the menu around them.
 - Removes the dimmed or blurred background behind a popup.
 - Turns scrolling and clicking back on when a popup has locked the page.
 - Blocks Google's "Sign in with Google" One Tap prompt.
@@ -43,11 +43,29 @@ Then click the reload arrow (↻) on the extension's card in `brave://extensions
 
 ## Usage
 
-There's nothing to set up. To turn it off for one site, click the extension's toolbar icon and untick **Block on _site name_**. The same panel shows how many popups it has hidden on the current page.
+Click the extension's toolbar icon to see what it's doing on the current site:
+
+- **On a site it already covers:** untick **Block popups here** to pause it on that domain. The panel also shows how many popups it has hidden on the page.
+- **On any other site:** click **Enable on this site**. The browser asks you to approve access to that one site (for example `blog.example.com`), then the extension starts blocking right away and on every later visit.
+- **On a site you enabled yourself:** **Remove this site** takes the access back.
+
+### Sites covered by default
+
+| Site | Tested (December 2026) |
+| --- | --- |
+| Reddit (`*.reddit.com`) | The "Join the most real place on the internet" popup and the left sidebar sign-up card are hidden. |
+| Medium (`*.medium.com`) | The "Join Medium" / "Be the first to hear about new stories" popup is hidden. |
+| Pinterest (`*.pinterest.com`) | The "Welcome to Pinterest" login popup is hidden; the header's Log in button stays. |
+| TikTok (`*.tiktok.com`) | The "Log in to TikTok" popup and the "What would you like to watch on TikTok?" picker are hidden, and videos keep playing. |
+| X (`*.x.com`, `*.twitter.com`) | The "Log in or sign up for X" sidebar card is hidden. X's bottom "See full profile" bar isn't, and X only shows a few posts to logged-out readers anyway. |
+
+Medium writers often publish on their own domains (for example `blog.example.com`). Those aren't covered by default: use **Enable on this site** on them.
+
+It can't help with sites that send you to a separate login page instead of showing a popup, such as Instagram, or with paywalls where the rest of the article isn't sent to your browser at all (Medium's member-only stories).
 
 ## How it works
 
-`content.js` runs on every page. It checks for popups when the page changes, when you scroll, and every two seconds:
+`content.js` runs on the default sites and the ones you've enabled. It checks for popups when the page changes, when you scroll, and every two seconds:
 
 1. It collects elements that look like overlays: open `<dialog>`s, `role="dialog"` / `aria-modal` elements, and large or high-z-index `position: fixed` panels. It searches inside shadow DOM too, and reads text passed in through `<slot>`s, which is how Reddit builds its popups.
 2. It hides an overlay when its text has a clear login phrase ("Continue with Google", "I already have an account", "Log in to continue", and so on). It also hides a real dialog or large panel that has two or more login words ("log in", "sign up", "password", and so on).
@@ -56,10 +74,14 @@ There's nothing to set up. To turn it off for one site, click the extension's to
 
 `content.css` blocks Google One Tap by its known element IDs.
 
+`background.js` keeps the script registered for sites you enable from the toolbar panel, so it also runs on later visits.
+
 ## Permissions and privacy
 
-- **Runs on all `http`/`https` pages**, because login nags can appear on any site.
-- **`storage`** saves the list of sites you've switched it off for, in your browser's own synced storage.
+- **Runs on Reddit, Medium, Pinterest, X and TikTok** when installed. It has no access to any other site until you click **Enable on this site** and approve it. You can see and revoke those grants in the extension's details page, or with **Remove this site**.
+- **Optional access to any site (`*://*/*`)** is declared so that **Enable on this site** can ask for the site you're on. Nothing is granted until you approve a specific site.
+- **`scripting`** registers the script for sites you enable, and runs it on the current tab straight after you enable it.
+- **`storage`** saves the list of domains you've paused it on, in your browser's own synced storage.
 - **`activeTab`** lets the toolbar panel see which site you're on.
 
 It makes no network requests, collects no data and sends nothing anywhere.
@@ -73,7 +95,17 @@ The detection is a heuristic, so a site can occasionally slip past it. To see ho
 3. Paste in [`tools/diagnose-popup.js`](tools/diagnose-popup.js) and press Enter. If the browser blocks pasting, type `allow pasting` first.
 4. The script only reads the page. It copies a short JSON report (tags, sizes and text of the popup and its parents) to your clipboard, which you can use to adjust the rules in `content.js`.
 
-If the extension hides something you wanted, switch it off for that site from the toolbar icon.
+If the extension hides something you wanted, pause it on that site from the toolbar icon.
+
+## Changing the default sites
+
+The default sites are the match patterns in `content_scripts.matches` in `manifest.json`:
+
+```json
+"matches": ["https://*.reddit.com/*", "https://*.medium.com/*", "https://*.quora.com/*"]
+```
+
+After editing it, click the reload arrow (↻) on the extension's card in `brave://extensions`. For a site you only use now and then, **Enable on this site** is simpler.
 
 ## Files
 
@@ -82,13 +114,14 @@ If the extension hides something you wanted, switch it off for that site from th
 | `manifest.json` | Extension manifest (Manifest V3) |
 | `content.js` | Finds and hides the popups |
 | `content.css` | Blocks Google One Tap |
-| `popup.html`, `popup.js` | Toolbar panel with the per-site on/off switch |
+| `background.js` | Registers the script for sites you enable from the toolbar panel |
+| `popup.html`, `popup.js` | Toolbar panel: pause, enable on this site, remove site |
 | `tools/diagnose-popup.js` | Console script for inspecting a popup (not part of the extension) |
 
 ## Tips
 
 - If you use uBlock Origin, its **Annoyances** filter lists work well alongside this extension. They cover many of Reddit's "open in app" banners.
-- Tested in Brave on Reddit (December 2026). Sites change their popups often, so rules may need updating over time.
+- Sites change their popups often, so the rules may need updating over time.
 
 ## License
 

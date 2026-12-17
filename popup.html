@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { font: 13px -apple-system, system-ui, sans-serif; width: 240px; margin: 12px; color: #222; }
+  body { font: 13px -apple-system, system-ui, sans-serif; width: 250px; margin: 12px; color: #222; }
   h1 { font-size: 14px; margin: 0 0 8px; }
   label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
   #host { font-weight: 600; word-break: break-all; }
   #status { color: #666; margin-top: 8px; }
+  button { margin-top: 8px; font: inherit; padding: 4px 10px; cursor: pointer; }
+  #remove { background: none; border: none; padding: 0; color: #a33; text-decoration: underline; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
   <h1>Login Nag Blocker</h1>
-  <label><input type="checkbox" id="on"> Block on <span id="host">this site</span></label>
+  <div id="site">Site: <span id="host">this page</span></div>
+  <label id="toggle" hidden><input type="checkbox" id="on"> Block popups here</label>
+  <button id="enable" hidden>Enable on this site</button>
+  <button id="remove" hidden>Remove this site</button>
   <div id="status"></div>
   <script src="popup.js"></script>
 </body>
