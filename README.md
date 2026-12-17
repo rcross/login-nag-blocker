@@ -89,3 +89,7 @@ If the extension hides something you wanted, switch it off for that site from th
 
 - If you use uBlock Origin, its **Annoyances** filter lists work well alongside this extension. They cover many of Reddit's "open in app" banners.
 - Tested in Brave on Reddit (December 2026). Sites change their popups often, so rules may need updating over time.
+
+## License
+
+Licensed under the [GNU General Public License v3.0](LICENSE). You can use, change and share it, but if you distribute a modified version it must also be released under the GPL v3.
