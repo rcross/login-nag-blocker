@@ -2,7 +2,7 @@
 
 A small browser extension for Brave and Chrome. It hides the "log in / sign up" popups that sites push on you when you're reading while logged out.
 
-It runs on **Reddit, Medium, Pinterest, X and TikTok** out of the box. You can turn it on for any other site with one click from its toolbar icon. The detection doesn't depend on any one site's layout; it recognises popups by their wording.
+It runs on **Reddit, Medium, Pinterest, X and TikTok** out of the box. **Facebook** and **LinkedIn** are tested but off by default; you can switch them on in its options. You can turn it on for any other site with one click from its toolbar icon. The detection doesn't depend on any one site's layout; it recognises popups by their wording.
 
 ## What it does
 
@@ -48,6 +48,7 @@ Click the extension's toolbar icon to see what it's doing on the current site:
 - **On a site it already covers:** untick **Block popups here** to pause it on that domain. The panel also shows how many popups it has hidden on the page.
 - **On any other site:** click **Enable on this site**. The browser asks you to approve access to that one site (for example `blog.example.com`), then the extension starts blocking right away and on every later visit.
 - **On a site you enabled yourself:** **Remove this site** takes the access back.
+- **More sites…** opens the options page (also under **Extension options** in `brave://extensions`). It has switches for Facebook and LinkedIn and lists the other sites you've enabled, each with a **Remove** button.
 
 ### Sites covered by default
 
@@ -58,6 +59,15 @@ Click the extension's toolbar icon to see what it's doing on the current site:
 | Pinterest (`*.pinterest.com`) | The "Welcome to Pinterest" login popup is hidden; the header's Log in button stays. |
 | TikTok (`*.tiktok.com`) | The "Log in to TikTok" popup and the "What would you like to watch on TikTok?" picker are hidden, and videos keep playing. |
 | X (`*.x.com`, `*.twitter.com`) | The "Log in or sign up for X" sidebar card is hidden. X's bottom "See full profile" bar isn't, and X only shows a few posts to logged-out readers anyway. |
+
+### Sites you can switch on
+
+These are off by default because the extension only handles part of what they do to logged-out visitors. Switch them on in the options page, or click **Enable on this site** while you're on them; either way the browser asks you to approve the whole site, including subdomains.
+
+| Site | Tested (December 2026) |
+| --- | --- |
+| Facebook (`*.facebook.com`) | The "See more from…" login popup on pages, and its grey backdrop, are hidden and the page scrolls. Posts further down may still not load for logged-out visitors. |
+| LinkedIn (`*.linkedin.com`) | The "Sign in to view more jobs" popup on job searches is hidden. Company and profile pages redirect logged-out visitors to a sign-up page instead, which it can't undo. |
 
 Medium writers often publish on their own domains (for example `blog.example.com`). Those aren't covered by default: use **Enable on this site** on them.
 
@@ -74,11 +84,13 @@ It can't help with sites that send you to a separate login page instead of showi
 
 `content.css` blocks Google One Tap by its known element IDs.
 
-`background.js` keeps the script registered for sites you enable from the toolbar panel, so it also runs on later visits.
+`background.js` keeps the script registered for sites you enable from the toolbar panel or the options page, so it also runs on later visits.
+
+`sites.js` lists the optional sites (Facebook and LinkedIn) for the toolbar panel and the options page.
 
 ## Permissions and privacy
 
-- **Runs on Reddit, Medium, Pinterest, X and TikTok** when installed. It has no access to any other site until you click **Enable on this site** and approve it. You can see and revoke those grants in the extension's details page, or with **Remove this site**.
+- **Runs on Reddit, Medium, Pinterest, X and TikTok** when installed. It has no access to any other site, Facebook and LinkedIn included, until you switch it on (**Enable on this site** or the options page) and approve it. You can see and revoke those grants in the extension's details page, or with **Remove this site**.
 - **Optional access to any site (`*://*/*`)** is declared so that **Enable on this site** can ask for the site you're on. Nothing is granted until you approve a specific site.
 - **`scripting`** registers the script for sites you enable, and runs it on the current tab straight after you enable it.
 - **`storage`** saves the list of domains you've paused it on, in your browser's own synced storage.
@@ -116,6 +128,8 @@ After editing it, click the reload arrow (↻) on the extension's card in `brave
 | `content.css` | Blocks Google One Tap |
 | `background.js` | Registers the script for sites you enable from the toolbar panel |
 | `popup.html`, `popup.js` | Toolbar panel: pause, enable on this site, remove site |
+| `options.html`, `options.js` | Options page: Facebook and LinkedIn switches, list of sites you've enabled |
+| `sites.js` | The optional sites and their notes |
 | `tools/diagnose-popup.js` | Console script for inspecting a popup (not part of the extension) |
 
 ## Tips

@@ -10,6 +10,7 @@
   #status { color: #666; margin-top: 8px; }
   button { margin-top: 8px; font: inherit; padding: 4px 10px; cursor: pointer; }
   #remove { background: none; border: none; padding: 0; color: #a33; text-decoration: underline; }
+  #options { display: block; margin-top: 10px; color: #36c; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -20,6 +21,8 @@
   <button id="enable" hidden>Enable on this site</button>
   <button id="remove" hidden>Remove this site</button>
   <div id="status"></div>
+  <a href="#" id="options">More sites…</a>
+  <script src="sites.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

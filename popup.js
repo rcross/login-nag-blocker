@@ -3,6 +3,10 @@
 (async () => {
   const $ = (id) => document.getElementById(id);
   const status = (text) => ($("status").textContent = text);
+  $("options").addEventListener("click", (e) => {
+    e.preventDefault();
+    chrome.runtime.openOptionsPage();
+  });
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let url = null;
@@ -12,25 +16,23 @@
     return;
   }
   const host = url.hostname;
-  const origin = `*://${host}/*`; // what "Enable on this site" asks for
+  // What "Enable on this site" asks for: the whole site for one of the tested
+  // optional sites (sites.js), otherwise just this host.
+  const optional = OPTIONAL_SITES.find((s) => patternCoversHost(s.origin, host));
+  const origin = optional ? optional.origin : `*://${host}/*`;
   $("host").textContent = host;
 
   // Default sites come from manifest.json's content_scripts.
   const isDefault = chrome.runtime
     .getManifest()
     .content_scripts.flatMap((cs) => cs.matches)
-    .some((pattern) => {
-      const h = pattern.split("://")[1].split("/")[0];
-      if (h === "*") return true;
-      if (h.startsWith("*.")) return host === h.slice(2) || host.endsWith(h.slice(1));
-      return host === h;
-    });
+    .some((pattern) => patternCoversHost(pattern, host));
   const isAdded = !isDefault && (await chrome.permissions.contains({ origins: [origin] }));
 
   if (!isDefault && !isAdded) {
     // Not covered yet: offer to turn it on. The browser asks you to approve the site.
     $("enable").hidden = false;
-    status("Not active on this site.");
+    status(optional ? `Not active on ${optional.name}. It's tested but off by default.` : "Not active on this site.");
     $("enable").addEventListener("click", async () => {
       const granted = await chrome.permissions.request({ origins: [origin] });
       if (!granted) return status("Not enabled.");

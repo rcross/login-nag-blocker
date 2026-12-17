@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Login Nag Blocker options</title>
+<style>
+  body { font: 13px -apple-system, system-ui, sans-serif; margin: 16px; color: #222; max-width: 520px; }
+  h2 { font-size: 14px; margin: 18px 0 6px; }
+  p { color: #555; margin: 4px 0 10px; }
+  .site { margin: 10px 0; }
+  .site label { display: flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+  .note { color: #666; margin: 2px 0 0 24px; }
+  ul { padding-left: 18px; }
+  li button { margin-left: 8px; background: none; border: none; padding: 0; color: #a33; text-decoration: underline; cursor: pointer; font: inherit; }
+  #status { color: #666; margin-top: 10px; min-height: 1em; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <h2>More sites (off by default)</h2>
+  <p>These have been tested, but the blocker only deals with some of their login prompts. Your browser will ask you to approve each one.</p>
+  <div id="optional"></div>
+  <div id="others-box" hidden>
+    <h2>Other sites you've turned on</h2>
+    <ul id="others"></ul>
+  </div>
+  <div id="status"></div>
+  <script src="sites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

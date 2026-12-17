@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Login Nag Blocker",
   "version": "1.1.0",
-  "description": "Hides 'log in / sign up' popups on Reddit, Medium, Pinterest, X and TikTok, and on any other site you turn it on for.",
+  "description": "Hides 'log in / sign up' popups on Reddit, Medium, Pinterest, X and TikTok. Facebook, LinkedIn and any other site can be turned on.",
   "permissions": [
     "storage",
     "activeTab",
@@ -17,6 +17,10 @@
   "action": {
     "default_title": "Login Nag Blocker",
     "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   },
   "content_scripts": [
     {
