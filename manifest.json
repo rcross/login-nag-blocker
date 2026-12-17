@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Login Nag Blocker",
+  "version": "1.0.0",
+  "description": "Hides 'log in / sign up to continue' popups, Google One Tap prompts and scroll locks on sites you're reading logged out.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "Login Nag Blocker",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

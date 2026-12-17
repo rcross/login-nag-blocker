@@ -1,0 +1,11 @@
+/* Elements the script has flagged as login nags. */
+[data-lnb-hidden] {
+  display: none !important;
+}
+
+/* Google "Sign in with Google" One Tap prompt, used by many sites. */
+#credential_picker_container,
+#credential_picker_iframe,
+iframe[src*="accounts.google.com/gsi/"] {
+  display: none !important;
+}
