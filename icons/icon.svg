@@ -1,0 +1,19 @@
+<!-- Login Nag Blocker icon (48 and 128 px): a login popup with a "no" sign over it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a7cf0"/>
+      <stop offset="1" stop-color="#2a54c4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <!-- popup card -->
+  <rect x="18" y="24" width="76" height="66" rx="9" fill="#fff"/>
+  <rect x="28" y="36" width="40" height="7" rx="3.5" fill="#c3cbdc"/>
+  <rect x="28" y="49" width="56" height="6" rx="3" fill="#dfe4ee"/>
+  <rect x="28" y="69" width="34" height="11" rx="5.5" fill="#2a54c4"/>
+  <!-- "no" sign -->
+  <circle cx="90" cy="88" r="29" fill="#fff"/>
+  <circle cx="90" cy="88" r="22" fill="none" stroke="#e5383b" stroke-width="9"/>
+  <line x1="74.4" y1="72.4" x2="105.6" y2="103.6" stroke="#e5383b" stroke-width="9"/>
+</svg>

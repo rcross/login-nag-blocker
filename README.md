@@ -130,6 +130,7 @@ After editing it, click the reload arrow (↻) on the extension's card in `brave
 | `popup.html`, `popup.js` | Toolbar panel: pause, enable on this site, remove site |
 | `options.html`, `options.js` | Options page: Facebook and LinkedIn switches, list of sites you've enabled |
 | `sites.js` | The optional sites and their notes |
+| `icons/` | Extension icons: PNGs at 16, 32, 48 and 128 px, drawn from `icon.svg` (48 and 128) and `icon-small.svg` (16 and 32) |
 | `tools/diagnose-popup.js` | Console script for inspecting a popup (not part of the extension) |
 
 ## Tips

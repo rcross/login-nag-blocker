@@ -3,6 +3,12 @@
   "name": "Login Nag Blocker",
   "version": "1.1.0",
   "description": "Hides 'log in / sign up' popups on Reddit, Medium, Pinterest, X and TikTok. Facebook, LinkedIn and any other site can be turned on.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
     "activeTab",
@@ -16,6 +22,10 @@
   },
   "action": {
     "default_title": "Login Nag Blocker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
     "default_popup": "popup.html"
   },
   "options_ui": {
